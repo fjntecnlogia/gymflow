@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GymFlow Gestor — Demo local completa (custo zero, sem nuvem)
+#
+# Sobe Postgres + Redis + API + Web no seu PC com dados fictícios,
+# pronto pra demonstração ou avaliação de venda.
+#
+#   docker compose -f docker-compose.demo.yml up --build
+#
+# Depois acesse:
+#   Painel web → http://localhost:3000   (demo@gymflow.local / Demo1234!)
+#   API + docs → http://localhost:3001/docs
+#
+# Resetar tudo (apaga os dados da demo):
+#   docker compose -f docker-compose.demo.yml down -v
+#
+# O que NÃO funciona na demo (integrações externas, desligadas de propósito):
+# WhatsApp, biometria facial (CompreFace/AWS), PIX/Stripe, envio de e-mail.
+# Ver .docs/demo-runbook.md pra detalhes.
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gymflow
+      POSTGRES_PASSWORD: gymflow
+      POSTGRES_DB: gymflow
+    volumes:
+      - demo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gymflow -d gymflow']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build:
+      context: apps/api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://gymflow:gymflow@postgres:5432/gymflow
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: demo-local-nao-usar-em-producao-32chars!
+      API_URL: http://localhost:3001
+      WEB_URL: http://localhost:3000
+    # Aplica o schema, roda o seed de demonstração e sobe o servidor
+    command: sh -c "npx prisma@5 db push --accept-data-loss && npx tsx prisma/seeds/demo-local.ts && npx tsx src/server.ts"
+    ports:
+      - '3001:3001'
+
+  web:
+    image: node:20-bookworm-slim
+    working_dir: /app
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web:/app
+      - demo_web_node_modules:/app/node_modules
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    command: sh -c "npm install --no-audit --no-fund && npm run dev"
+    ports:
+      - '3000:3000'
+
+volumes:
+  demo_pgdata:
+  demo_web_node_modules:
