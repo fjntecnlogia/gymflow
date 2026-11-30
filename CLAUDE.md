@@ -15,7 +15,7 @@ SaaS de gestão para academias com QR Code, biometria facial e WhatsApp.
 ```
 apps/
   api/      ← Fastify API (Railway)
-  web/      ← Next.js (Vercel)
+  web/      ← Next.js (Vercel, projeto `gymflow-web`)
   mobile/   ← React Native (Expo)
 packages/   ← shared types/utils
 ```

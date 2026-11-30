@@ -16,6 +16,8 @@ Seu trabalho é garantir que tudo fique no ar, rápido e seguro.
 
 ## Infraestrutura
 
+> ⚠️ **Migração em curso (nov/2026):** a API sai do Railway (custo) para o **Render** (`render.yaml` na raiz) e o banco vai para o **Supabase** (Postgres). Redis passa a ser o Key Value do Render. As seções abaixo sobre Railway descrevem o estado anterior até a migração terminar.
+
 ### Railway (Backend)
 | Serviço | Tipo | URL pública | URL native (fallback) | Status |
 |---|---|---|---|---|
@@ -31,7 +33,7 @@ Seu trabalho é garantir que tudo fique no ar, rápido e seguro.
 ### Vercel (Frontend)
 | App | URL pública | URL native (fallback) | Branch |
 |---|---|---|---|
-| `web` | `gymflowgestor.com.br` | `web-gules-phi-97.vercel.app` | `main` |
+| `gymflow-web` | `gymflowgestor.com.br` | `web-gules-phi-97.vercel.app` | `main` |
 
 ### Build Pipeline
 ```
@@ -54,7 +56,9 @@ Vercel (gymflow-web)
 
 ### Railway (gymflow service)
 ```env
-DATABASE_URL=postgresql://...@gymflow-db.railway.internal:5432/railway
+# Supabase: pooler transacional (6543) p/ runtime, conexão de sessão (5432) p/ prisma db push
+DATABASE_URL=postgresql://postgres.<ref>:<senha>@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1
+DIRECT_URL=postgresql://postgres.<ref>:<senha>@aws-0-sa-east-1.pooler.supabase.com:5432/postgres
 REDIS_URL=redis://...@gymflow-redis.railway.internal:6379
 JWT_SECRET=<32+ chars>
 SUPABASE_URL=https://gfxjehsjwwtlrhcjvkfr.supabase.co
@@ -66,7 +70,7 @@ NODE_ENV=production
 PORT=3001
 ```
 
-### Vercel (`web` — antes `gymflow-web`)
+### Vercel (`gymflow-web` — antes `web`)
 ```env
 NEXT_PUBLIC_API_URL=https://api.gymflowgestor.com.br
 NEXT_PUBLIC_APP_URL=https://gymflowgestor.com.br
