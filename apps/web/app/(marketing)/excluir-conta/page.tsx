@@ -81,7 +81,7 @@ export default function ExcluirContaPage() {
               <li>Dados dos alunos cadastrados pela academia.</li>
               <li>Templates biométricos faciais (excluídos imediatamente).</li>
               <li>Histórico de uso, logs de acesso e configurações.</li>
-              <li>Conta de cobrança no Stripe (cancelamento + exclusão de cliente).</li>
+              <li>Assinatura de cobrança no Mercado Pago (cancelamento da assinatura recorrente).</li>
             </ul>
           </Secao>
 

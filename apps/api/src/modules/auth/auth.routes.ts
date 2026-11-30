@@ -2,7 +2,7 @@ import { FastifyInstance } from 'fastify'
 import { z } from 'zod'
 import { prisma } from '../../lib/prisma'
 import { criarUsuarioAuth } from '../../lib/supabase'
-import { criarCheckoutAssinatura } from '../../integrations/stripe'
+import { criarCobrancaAcademia } from '../billing/billing.service'
 import {
   loginComSenha,
   registrarSenhaPrimeiroAcesso,
@@ -179,7 +179,7 @@ export async function authRoutes(app: FastifyInstance) {
   // que ainda usa Supabase Auth. Owner de academia agora vai por /primeiro-acesso.
   // ──────────────────────────────────────────────────────────────────────────
 
-  // @deprecated — owners agora vêm via Stripe webhook + /primeiro-acesso.
+  // @deprecated — owners agora vêm via webhook do Mercado Pago + /primeiro-acesso.
   // Mantido apenas pra retro-compat e signup interno via dashboard admin.
   app.post('/registrar-academia', async (req, reply) => {
     const { academia: acadDados, dono, plano } = registroAcademiaSchema.parse(req.body)
@@ -209,17 +209,16 @@ export async function authRoutes(app: FastifyInstance) {
 
     let checkoutUrl: string | null = null
     try {
-      const checkout = await criarCheckoutAssinatura({
+      const checkout = await criarCobrancaAcademia({
         academiaId: academia.id,
-        academiaEmail: academia.email,
-        academiaNome: academia.nome,
         plano: plano as any,
-        successUrl: `${WEB_URL}/assinatura-sucesso`,
-        cancelUrl: `${WEB_URL}/planos-saas`,
+        metodo: 'CARTAO',
+        email: academia.email,
+        backUrl: `${WEB_URL}/assinatura-sucesso`,
       })
       checkoutUrl = checkout.url
     } catch (err) {
-      console.error('Erro ao criar checkout Stripe:', err)
+      console.error('Erro ao criar checkout Mercado Pago:', err)
     }
 
     return reply.status(201).send({

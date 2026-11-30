@@ -56,7 +56,7 @@ export default function TermosPage() {
           <Secao titulo="4. Planos, pagamento e renovação">
             <ul className="list-disc pl-5 space-y-2">
               <li>Os planos, preços e funcionalidades são apresentados em <Link href="/planos-saas" className="text-cyan hover:underline">/planos-saas</Link> e podem ser atualizados a qualquer tempo.</li>
-              <li>O pagamento é mensal e recorrente, processado por meio de gateway terceiro (Stripe).</li>
+              <li>O pagamento é mensal e recorrente, processado por meio de gateway terceiro (Mercado Pago), por cartão (assinatura recorrente) ou PIX.</li>
               <li>A assinatura é renovada automaticamente até cancelamento expresso pelo Cliente.</li>
               <li>Em caso de inadimplência, a Plataforma pode suspender o acesso após aviso prévio.</li>
             </ul>
@@ -101,7 +101,7 @@ export default function TermosPage() {
           <Secao titulo="10. Limitação de responsabilidade">
             Na máxima extensão permitida em lei, a FJN Tecnologia não responde por lucros
             cessantes, danos indiretos ou perdas decorrentes de mau uso da Plataforma, falhas
-            de internet do Cliente, indisponibilidade de serviços terceiros (Stripe, provedor
+            de internet do Cliente, indisponibilidade de serviços terceiros (Mercado Pago, provedor
             de e-mail, etc.) ou inserção de dados incorretos por usuários do Cliente.
           </Secao>
 

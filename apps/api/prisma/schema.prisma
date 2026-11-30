@@ -402,3 +402,23 @@ enum StatusAgendamento {
   CONVERTIDO
   PERDIDO
 }
+
+// ─── COMPRAS PENDENTES (checkout público de plano SaaS) ──
+// Guarda os dados do cliente enquanto ele paga no Mercado Pago.
+// A academia + usuário só são criados quando o pagamento é confirmado.
+model CompraPendente {
+  id           String    @id @default(cuid())
+  plano        PlanoSaas
+  metodo       String // CARTAO | PIX
+  email        String
+  nomeAcademia String
+  nomeContato  String
+  status       String    @default("PENDENTE") // PENDENTE | PROCESSANDO | PROCESSADA | DUPLICADA | CANCELADA
+  mpId         String? // id da assinatura (preapproval) ou da preferência/pagamento
+  academiaId   String?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([email])
+  @@map("compras_pendentes")
+}

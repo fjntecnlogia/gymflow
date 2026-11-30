@@ -162,7 +162,7 @@ const testimonials = [
   },
 ]
 
-const integrations = ['PIX', 'Stripe', 'WhatsApp Business', 'Intelbras', 'Control iD', 'Google Calendar']
+const integrations = ['PIX', 'Mercado Pago', 'WhatsApp Business', 'Intelbras', 'Control iD', 'Google Calendar']
 
 const faq = [
   {

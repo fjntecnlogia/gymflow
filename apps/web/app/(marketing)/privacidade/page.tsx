@@ -43,7 +43,7 @@ export default function PrivacidadePage() {
             <p className="mb-3"><strong className="text-white">Do gestor / dono da academia:</strong></p>
             <ul className="list-disc pl-5 space-y-1.5 mb-4">
               <li>Nome, e-mail, telefone, senha (armazenada com hash bcrypt).</li>
-              <li>Dados de cobrança processados pelo Stripe (não armazenamos número de cartão).</li>
+              <li>Dados de cobrança processados pelo Mercado Pago (não armazenamos número de cartão).</li>
               <li>Logs de acesso (IP, navegador, data/hora) para segurança.</li>
             </ul>
             <p className="mb-3"><strong className="text-white">Dos alunos cadastrados pela academia:</strong></p>
@@ -77,7 +77,7 @@ export default function PrivacidadePage() {
             Compartilhamos apenas o estritamente necessário, com operadores que seguem padrão
             equivalente ao nosso:
             <ul className="list-disc pl-5 space-y-1.5 mt-3">
-              <li><strong className="text-white">Stripe:</strong> processamento de pagamentos e assinaturas.</li>
+              <li><strong className="text-white">Mercado Pago:</strong> processamento de pagamentos e assinaturas.</li>
               <li><strong className="text-white">Resend:</strong> envio de e-mails transacionais.</li>
               <li><strong className="text-white">CompreFace (auto-hospedado):</strong> reconhecimento facial; o template biométrico fica em infraestrutura própria.</li>
               <li><strong className="text-white">Railway, Vercel, Cloudflare:</strong> hospedagem, CDN e DNS.</li>

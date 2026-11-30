@@ -301,7 +301,8 @@ export function templateNovaVendaAdmin(params: {
   email: string
   plano: string
   valor: number
-  stripeSessionId?: string
+  pagamentoId?: string
+  metodo?: 'CARTAO' | 'PIX'
 }): string {
   return wrap(
     `
@@ -316,7 +317,8 @@ export function templateNovaVendaAdmin(params: {
       <tr><td style="padding:8px 0;color:${COR_MUTED};width:38%;">📧 E-mail</td><td style="padding:8px 0;"><a href="mailto:${params.email}" style="color:${COR_TEXT};">${params.email}</a></td></tr>
       <tr><td style="padding:8px 0;color:${COR_MUTED};">💎 Plano</td><td style="padding:8px 0;font-weight:600;">${params.plano}</td></tr>
       <tr><td style="padding:8px 0;color:${COR_MUTED};">💵 MRR</td><td style="padding:8px 0;font-weight:600;">+R$ ${params.valor},00</td></tr>
-      ${params.stripeSessionId ? `<tr><td style="padding:8px 0;color:${COR_MUTED};">🔗 Stripe</td><td style="padding:8px 0;font-family:monospace;font-size:12px;">${params.stripeSessionId}</td></tr>` : ''}
+      ${params.metodo ? `<tr><td style="padding:8px 0;color:${COR_MUTED};">💳 Forma</td><td style="padding:8px 0;font-weight:600;">${params.metodo === 'PIX' ? 'PIX (mensal)' : 'Cartão (assinatura recorrente)'}</td></tr>` : ''}
+      ${params.pagamentoId ? `<tr><td style="padding:8px 0;color:${COR_MUTED};">🔗 Mercado Pago</td><td style="padding:8px 0;font-family:monospace;font-size:12px;">${params.pagamentoId}</td></tr>` : ''}
     </table>
     <p style="font-size:12px;color:${COR_MUTED};margin:24px 0 0;">
       Conta criada automaticamente. Cliente recebeu e-mail com convite pra setar senha.
@@ -470,5 +472,45 @@ export function templateLeadAdmin(dados: {
     </p>
   `,
     `Novo lead: ${dados.nome} (${dados.academiaNome}, ${dados.cidade})`,
+  )
+}
+
+/**
+ * Template: lembrete de renovação mensal para academias que pagam por PIX.
+ * O link abre o checkout PIX do Mercado Pago já com o valor do plano.
+ */
+export function templateRenovacaoPix(params: {
+  nomeAcademia: string
+  plano: string
+  valor: number
+  venceEm: string // DD/MM/AAAA
+  vencido: boolean
+  link: string
+}): string {
+  const aviso = params.vencido
+    ? `Seu plano venceu em <strong>${params.venceEm}</strong>. Pague agora para manter o acesso ao sistema.`
+    : `Seu plano vence em <strong>${params.venceEm}</strong>. Pague com antecedência para não perder o acesso.`
+  return wrap(
+    `
+    <p style="font-size:15px;margin:0 0 16px;">Olá, equipe da <strong>${params.nomeAcademia}</strong>!</p>
+    <p style="font-size:15px;line-height:1.6;margin:0 0 20px;">${aviso}</p>
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin:0 0 20px;">
+      <tr><td style="padding:14px 16px;background:#F5F7FA;border-radius:10px;font-size:14px;">
+        Plano <strong>${params.plano}</strong> · <strong>R$ ${params.valor},00</strong> (1 mês) · PIX
+      </td></tr>
+    </table>
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin:24px 0;">
+      <tr><td align="center">
+        <a href="${params.link}" style="display:inline-block;background:${COR_PRIMARY};color:#0B1340;padding:14px 28px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px;">
+          Pagar com PIX →
+        </a>
+      </td></tr>
+    </table>
+    <p style="font-size:12px;color:${COR_MUTED};margin:0;">
+      Depois do pagamento a renovação é automática. Dúvidas? Responda este e-mail.
+    </p>
+    <p style="font-size:12px;color:${COR_MUTED};margin:24px 0 0;"><strong>Equipe GymFlow Gestor</strong></p>
+  `,
+    `Renove seu plano GymFlow Gestor — vence em ${params.venceEm}.`,
   )
 }

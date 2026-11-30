@@ -88,7 +88,8 @@ export default function AdminSistemaPage() {
             ['JWT_SECRET', 'Segredo JWT'],
             ['EVOLUTION_API_URL', 'Evolution API URL'],
             ['EVOLUTION_API_KEY', 'Chave Evolution API'],
-            ['STRIPE_SECRET_KEY', 'Stripe secret key'],
+            ['MP_ACCESS_TOKEN', 'Mercado Pago — access token'],
+            ['MP_WEBHOOK_SECRET', 'Mercado Pago — segredo do webhook'],
             ['WA_LOCAL_SERVER', 'Servidor WhatsApp local (tunnel)'],
           ].map(([key, desc]) => (
             <div key={key} className="flex items-center gap-3 p-2 bg-dark-card rounded-lg">

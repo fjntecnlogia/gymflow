@@ -43,15 +43,10 @@ services:
         value: contato@gymflowgestor.com.br
       - key: ADMIN_LEAD_EMAIL
         sync: false
-      - key: STRIPE_SECRET_KEY
+      # Mercado Pago (cobrança dos planos: cartão recorrente + PIX)
+      - key: MP_ACCESS_TOKEN # Suas integrações → Credenciais de produção
         sync: false
-      - key: STRIPE_WEBHOOK_SECRET
-        sync: false
-      - key: STRIPE_PRICE_STARTER
-        sync: false
-      - key: STRIPE_PRICE_PRO
-        sync: false
-      - key: STRIPE_PRICE_ENTERPRISE
+      - key: MP_WEBHOOK_SECRET # Suas integrações → Webhooks → Assinatura secreta
         sync: false
       - key: WA_LOCAL_SERVER
         sync: false

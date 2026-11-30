@@ -51,6 +51,8 @@ apps/api/
 |---|---|
 | `DATABASE_URL` | Supabase Postgres — pooler transacional (porta 6543, `?pgbouncer=true`) |
 | `DIRECT_URL` | Supabase Postgres — conexão de sessão (porta 5432), usada pelo `prisma db push` |
+| `MP_ACCESS_TOKEN` | Mercado Pago — Access Token de produção (cobrança dos planos SaaS) |
+| `MP_WEBHOOK_SECRET` | Mercado Pago — assinatura secreta do webhook (`/billing/webhook`) |
 | `REDIS_URL` | Redis interno Railway |
 | `JWT_SECRET` | Secret para tokens |
 | `SUPABASE_URL` | Projeto Supabase |

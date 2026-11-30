@@ -4,6 +4,7 @@ import { prisma } from '../lib/prisma'
 import { PagamentosService } from '../modules/pagamentos/pagamentos.service'
 import { WhatsAppService } from '../integrations/whatsapp'
 import dayjs from 'dayjs'
+import { processarRenovacoesPix } from './renovacao-pix'
 
 const pagamentosService = new PagamentosService()
 const wa = new WhatsAppService()
@@ -16,6 +17,9 @@ export function startJobs() {
     if (job.name === 'processar-vencimentos') {
       await processarVencimentos()
     }
+    if (job.name === 'renovacao-pix') {
+      await processarRenovacoesPix()
+    }
   }, { connection: redis as any })
 
   new Worker('notificacao', async (job) => {
@@ -26,6 +30,10 @@ export function startJobs() {
 
   cobrancaQueue.add('processar-vencimentos', {}, {
     repeat: { pattern: '0 8 * * *' },
+  })
+
+  cobrancaQueue.add('renovacao-pix', {}, {
+    repeat: { pattern: '30 8 * * *' },
   })
 
   notificacaoQueue.add('reengajamento', {}, {
