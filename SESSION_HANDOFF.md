@@ -13,7 +13,7 @@
 | **API backend** | ✅ no ar | https://api.gymflowgestor.com.br |
 | **Auth próprio (Postgres + bcrypt + JWT)** | ✅ funcional | — |
 | **Stripe checkout público** | ✅ funcional | `/billing/checkout-publico` |
-| **Endpoint /simular-compra** | ✅ funcional | `/billing/simular-compra` (X-Test-Key: `gymflow-test-2026`) |
+| **Endpoint /simular-compra** | 🗑️ removido (nov/2026) | Usava chave fixa no código. Testar compras com o cupom Stripe `GYMFLOWTESTE` |
 | **Resend (emails)** | ✅ funcional | Domain verificado |
 | **CompreFace (reconhecimento facial)** | 🟡 infra OK, falta API Key | Cliente precisa logar no painel manualmente e gerar |
 | **Supabase Auth** | 🔴 PAUSADO (free tier expirou) | Mantido só como fallback no middleware |
@@ -85,13 +85,13 @@ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID — todos OK
 
 ### Resend
 - Conta: `gymflowgestao@gmail.com`
-- API Key: `re_RKusXV59_EmTcnEu7BigAYYaBDEeTb6Xi`
+- API Key: (removida do repositório — fica só no Render e no Bitwarden)
 - Domain `gymflowgestor.com.br` verificado (SPF + DKIM + DMARC no Cloudflare)
 
 ### CompreFace (pendente)
-- Login painel: `gymflowgestao@gmail.com` / `Mudar@0342`
+- Login painel: `gymflowgestao@gmail.com` (senha no Bitwarden)
 - Painel URL: https://compreface-fe-production-769b.up.railway.app/
-- Admin master alternativo: `admin@gymflow.com` / `Admin@1234`
+- Admin master alternativo: `admin@gymflow.com` (senha no Bitwarden)
 
 ### Bitwarden (cliente está usando pra gerenciar)
 - Conta criada pelo cliente
@@ -124,7 +124,7 @@ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID — todos OK
   - Envia email admin (nova venda)
 - Stripe webhook configurado com 5 eventos certos
 - Cupom de teste `GYMFLOWTESTE` (100% OFF 1ª fatura, 10 usos)
-- Endpoint `POST /billing/simular-compra` (X-Test-Key) pra teste sem Stripe
+- ~~Endpoint `POST /billing/simular-compra`~~ — removido em nov/2026 (chave fixa no código)
 
 ### Auth próprio (Postgres + bcrypt + JWT)
 - Schema Prisma com `senhaHash`, `tokenPrimeiroAcesso/Expira`, `tokenResetSenha/Expira`
@@ -202,7 +202,7 @@ VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID — todos OK
 
 6. **Custos operacionais no DRE** — o campo "Custos operacionais" da aba Visão Geral é input livre (estado local). Pra persistir, criar tabela `CustoOperacional` no Prisma + endpoint CRUD.
 
-7. **Email do admin SaaS já validado** — `admin@gymflow.com / Admin@1234` existe no banco CompreFace mas senha pode estar criptografada com hash incompatível. O OWNER global ativo é o user `gymflowgestao@gmail.com` (promovido via SQL no app GYMFLOW).
+7. **Email do admin SaaS já validado** — `admin@gymflow.com` (senha no Bitwarden) existe no banco CompreFace mas senha pode estar criptografada com hash incompatível. O OWNER global ativo é o user `gymflowgestao@gmail.com` (promovido via SQL no app GYMFLOW).
 
 5. **Cancelar subscription Stripe `incomplete`** — uma subscription `sub_1TeHmPCQ5GXZkVFlEVA190M7` ficou em estado `incomplete` (cartão rejeitado). Não cobra nada mas pode limpar.
 
@@ -241,13 +241,6 @@ railway logs --service gymflow --lines 100
 curl -s -X POST -H "Content-Type: application/json" \
   -d '{"plano":"STARTER","email":"teste@email.com","nomeAcademia":"X","nomeContato":"Y"}' \
   https://api.gymflowgestor.com.br/billing/checkout-publico
-```
-
-### Simular compra (sem Stripe)
-```bash
-curl -s -X POST -H "Content-Type: application/json" -H "X-Test-Key: gymflow-test-2026" \
-  -d '{"plano":"STARTER","email":"teste2@email.com","nomeAcademia":"X","nomeContato":"Y"}' \
-  https://api.gymflowgestor.com.br/billing/simular-compra
 ```
 
 ### Resend — ver últimos emails
