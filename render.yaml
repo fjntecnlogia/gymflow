@@ -1,0 +1,68 @@
+# Render Blueprint — GymFlow API (Fastify) + Redis (BullMQ)
+# Banco: Supabase (Postgres externo). Web: Vercel.
+# Uso: Render Dashboard → New → Blueprint → selecionar este repositório.
+# Variáveis com sync:false são pedidas no painel durante a criação.
+services:
+  - type: web
+    name: gymflow-api
+    runtime: docker
+    region: virginia # mais próximo do Brasil; Redis precisa estar na mesma região
+    plan: free # trocar para "starter" (US$ 7/mês) pra não dormir após 15 min
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: gymflow-redis
+          property: connectionString
+      # Supabase Postgres
+      - key: DATABASE_URL # Transaction pooler :6543 + ?pgbouncer=true&connection_limit=1
+        sync: false
+      - key: DIRECT_URL # Session pooler :5432 (prisma db push)
+        sync: false
+      # URLs
+      - key: WEB_URL
+        value: https://www.gymflowgestor.com.br
+      - key: API_URL
+        value: https://api.gymflowgestor.com.br
+      # Opcionais / integrações (preencher quando for usar)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: contato@gymflowgestor.com.br
+      - key: ADMIN_LEAD_EMAIL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_STARTER
+        sync: false
+      - key: STRIPE_PRICE_PRO
+        sync: false
+      - key: STRIPE_PRICE_ENTERPRISE
+        sync: false
+      - key: WA_LOCAL_SERVER
+        sync: false
+      - key: COMPREFACE_CORE_URL
+        sync: false
+      - key: COMPREFACE_API_KEY
+        sync: false
+
+  - type: keyvalue # Redis gerenciado do Render (free: 25 MB, sem persistência)
+    name: gymflow-redis
+    region: virginia
+    plan: free
+    maxmemoryPolicy: noeviction # exigido pelo BullMQ
+    ipAllowList: [] # só acesso interno (rede privada do Render)
