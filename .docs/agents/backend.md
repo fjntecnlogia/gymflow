@@ -49,7 +49,8 @@ apps/api/
 ## Variáveis de Ambiente (Railway)
 | Variável | Descrição |
 |---|---|
-| `DATABASE_URL` | PostgreSQL interno Railway |
+| `DATABASE_URL` | Supabase Postgres — pooler transacional (porta 6543, `?pgbouncer=true`) |
+| `DIRECT_URL` | Supabase Postgres — conexão de sessão (porta 5432), usada pelo `prisma db push` |
 | `REDIS_URL` | Redis interno Railway |
 | `JWT_SECRET` | Secret para tokens |
 | `SUPABASE_URL` | Projeto Supabase |

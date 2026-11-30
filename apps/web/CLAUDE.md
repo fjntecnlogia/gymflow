@@ -8,7 +8,7 @@ Leia o guia completo em: `../../.docs/agents/frontend.md`
 - **URL Produção (canônico)**: `https://gymflowgestor.com.br`
 - **API (canônico)**: `https://api.gymflowgestor.com.br`
 - **URL Vercel native**: `https://web-gules-phi-97.vercel.app` — fallback
-- **Deploy**: Vercel auto-deploy no push para `main`
+- **Deploy**: Vercel (projeto `gymflow-web`) auto-deploy no push para `main`
 
 ## Regras desta pasta
 1. Tema dark: usar classes `card`, `input`, `gradient-btn` do globals.css

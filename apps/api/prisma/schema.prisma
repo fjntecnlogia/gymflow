@@ -4,7 +4,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL") // Supabase pooler (porta 6543, ?pgbouncer=true) — usado pela API em runtime
+  directUrl = env("DIRECT_URL")   // Supabase conexão direta (porta 5432) — usado pelo prisma db push/migrate
 }
 
 // ─── ACADEMIA (Tenant Root) ────────────────────────────

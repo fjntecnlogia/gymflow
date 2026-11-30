@@ -13,7 +13,7 @@ Este runbook lista cada ação que precisa ser feita **nos painéis externos** (
 - [x] `gymflowgestor.com.br` registrado no Registro.br (titular: Fagner Jose / fagnerjose@gmail.com)
 - [x] NS já apontando para Cloudflare (`cass.ns.cloudflare.com`, `nitin.ns.cloudflare.com`)
 - [x] Documentação interna rebrandeada (CLAUDE.md, devops.md, backend.md, frontend.md, apps/{api,web}/CLAUDE.md, DEPLOY.md, .env.example)
-- [x] **Vercel já configurado** — projeto `web` (renomeado de `gymflow-web`) com Production URL = `https://www.gymflowgestor.com.br` (verificado 2026-06-01 ~24h UTC: HTTP 200 OK, X-Vercel-Id presente)
+- [x] **Vercel já configurado** — projeto `gymflow-web` (antes `web`; renomeado em nov/2026) com Production URL = `https://www.gymflowgestor.com.br` (verificado 2026-06-01 ~24h UTC: HTTP 200 OK, X-Vercel-Id presente)
 - [x] Domínio `gymflowgestor.com.br` listado em Vercel domains (Third Party registrar, NS no Cloudflare)
 - [x] DNS Cloudflare já tem A/CNAME para Vercel funcionando (apex 307 → www, www 200)
 
@@ -70,7 +70,7 @@ Quando comprar o `.com`, ele vem com nameservers Cloudflare automáticos. Config
 
 ---
 
-## 4. Vercel — projeto `web`
+## 4. Vercel — projeto `gymflow-web`
 
 ### Domains — JÁ FEITO ✅
 - [x] `gymflowgestor.com.br` adicionado ao projeto (3h atrás)
