@@ -54,12 +54,15 @@ export default function AdminPlanosPage() {
       </div>
 
       <div className="card p-5 bg-dark-card">
-        <h3 className="font-semibold mb-3 text-muted text-sm uppercase tracking-widest">IDs dos Planos Stripe</h3>
+        <h3 className="font-semibold mb-3 text-muted text-sm uppercase tracking-widest">Cobrança dos Planos (Mercado Pago)</h3>
         <div className="space-y-2 text-sm font-mono">
-          {['STRIPE_PRICE_STARTER', 'STRIPE_PRICE_PRO', 'STRIPE_PRICE_ENTERPRISE'].map(v => (
+          {[
+            ['MP_ACCESS_TOKEN', 'Access Token do Mercado Pago (produção)'],
+            ['MP_WEBHOOK_SECRET', 'Assinatura secreta do webhook'],
+          ].map(([v, desc]) => (
             <div key={v} className="flex items-center gap-3 p-2 bg-dark rounded-lg">
               <span className="text-cyan">{v}</span>
-              <span className="text-muted">— configurar nas variáveis do Railway</span>
+              <span className="text-muted">— {desc} (variáveis do Render)</span>
             </div>
           ))}
         </div>

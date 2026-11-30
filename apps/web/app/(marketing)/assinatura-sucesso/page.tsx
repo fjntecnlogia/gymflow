@@ -12,11 +12,12 @@ function Conteudo() {
           <CheckCircle2 size={32} className="text-green" />
         </div>
         <h1 className="font-display text-2xl md:text-3xl font-black tracking-tight mb-3">
-          Pagamento confirmado!<br />
-          <span className="gradient-text">Sua academia está ativa.</span>
+          Pedido recebido!<br />
+          <span className="gradient-text">Sua academia será ativada.</span>
         </h1>
         <p className="text-muted text-sm mb-6 leading-relaxed">
-          Recebemos seu pagamento. Sua conta foi criada e você já é cliente GymFlow Gestor.
+          Assim que o Mercado Pago confirmar o pagamento (no PIX é na hora; no cartão pode levar
+          alguns minutos), sua conta é criada e você já é cliente GymFlow Gestor.
         </p>
 
         {/* Bloco de instrução de próximo passo */}
@@ -28,12 +29,12 @@ function Conteudo() {
             <div>
               <h3 className="font-bold text-sm mb-1.5">Verifique seu e-mail</h3>
               <p className="text-xs text-muted leading-relaxed">
-                Acabamos de enviar um <strong className="text-white">link de acesso</strong> pro
-                e-mail informado no pagamento. Clica nele pra criar sua senha e entrar no painel.
+                Assim que o pagamento for confirmado, enviamos um <strong className="text-white">link de acesso</strong> pro
+                e-mail informado na compra. Clica nele pra criar sua senha e entrar no painel.
               </p>
               <p className="text-[11px] text-muted mt-2 italic">
-                Não chegou em 1 min? Confere o spam — remetente
-                <code className="bg-dark-card2 px-1 rounded mx-1">noreply@mail.app.supabase.io</code>
+                Não chegou em alguns minutos? Confere o spam — remetente
+                <code className="bg-dark-card2 px-1 rounded mx-1">contato@gymflowgestor.com.br</code>
               </p>
             </div>
           </div>

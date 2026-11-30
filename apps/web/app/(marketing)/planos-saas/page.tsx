@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, Zap, X, ArrowRight, CalendarClock, Loader2, ShieldCheck, Mail, Building2, User } from 'lucide-react'
+import { Check, Zap, X, ArrowRight, CalendarClock, Loader2, ShieldCheck, Mail, Building2, User, CreditCard, QrCode } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { api } from '@/lib/api'
 
@@ -52,14 +52,17 @@ const PLANOS = [
 ]
 
 type PlanoId = (typeof PLANOS)[number]['id']
+type Metodo = 'CARTAO' | 'PIX'
 
 export default function PlanosSaasPage() {
   const [planoAberto, setPlanoAberto] = useState<PlanoId | null>(null)
   const [form, setForm] = useState({ nomeContato: '', email: '', nomeAcademia: '' })
+  const [metodo, setMetodo] = useState<Metodo>('CARTAO')
   const [loading, setLoading] = useState(false)
 
   function abrirCompra(planoId: PlanoId) {
     setForm({ nomeContato: '', email: '', nomeAcademia: '' })
+    setMetodo('CARTAO')
     setPlanoAberto(planoId)
   }
 
@@ -74,6 +77,7 @@ export default function PlanosSaasPage() {
     try {
       const { data } = await api.post('/billing/checkout-publico', {
         plano: planoAberto,
+        metodo,
         ...form,
       })
       if (data?.url) {
@@ -272,6 +276,33 @@ export default function PlanosSaasPage() {
                 />
               </div>
 
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-muted uppercase tracking-widest">
+                  Forma de pagamento
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {([
+                    { id: 'CARTAO' as const, titulo: 'Cartão', sub: 'Cobrança automática todo mês', Icone: CreditCard },
+                    { id: 'PIX' as const, titulo: 'PIX', sub: 'Pague mês a mês, sem cartão', Icone: QrCode },
+                  ]).map(({ id, titulo, sub, Icone }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setMetodo(id)}
+                      disabled={loading}
+                      className={`rounded-xl border-2 p-3 text-left transition-colors ${
+                        metodo === id ? 'border-cyan bg-cyan/10' : 'border-dark-border hover:border-muted'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 font-bold text-sm">
+                        <Icone size={15} className={metodo === id ? 'text-cyan' : 'text-muted'} /> {titulo}
+                      </div>
+                      <div className="text-[11px] text-muted mt-0.5 leading-snug">{sub}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <button
                 type="submit"
                 disabled={loading}
@@ -285,8 +316,11 @@ export default function PlanosSaasPage() {
               </button>
 
               <p className="text-[11px] text-muted text-center leading-relaxed">
-                Pagamento via Stripe. Após confirmação, você recebe um e-mail pra criar
-                sua senha e acessar o painel imediatamente.
+                Pagamento seguro via Mercado Pago.{' '}
+                {metodo === 'PIX'
+                  ? 'No PIX, enviamos o link de pagamento por e-mail a cada mês, antes do vencimento. '
+                  : 'No cartão, a cobrança é automática todo mês e você pode cancelar quando quiser. '}
+                Após a confirmação, você recebe um e-mail pra criar sua senha e acessar o painel.
               </p>
             </form>
           </div>
